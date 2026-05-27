@@ -2,1141 +2,365 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProDentim — Oral Probiotic for Healthy Teeth and Gums | Trexowell</title>
-  <meta name="description" content="ProDentim oral probiotic — 3.5 billion strains, 60-day money-back guarantee. See current bundle pricing on the official site.">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <title>ProDentim — Important Notice About Your Oral Health</title>
+  <meta name="description" content="Important notice for visitors interested in ProDentim. Discover the probiotic formula reviewed by Trexowell.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="canonical" href="https://trexowell.com/prodentim-cookie">
+  <meta property="og:title" content="ProDentim — Important Notice About Your Oral Health">
+  <meta property="og:url" content="https://trexowell.com/prodentim-cookie">
+  <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* ── Trexowell Sage Green palette ── */
+    /* ProDentim brand colors per spec */
     :root {
-      --primary: #5C8D7F;
-      --primary-hover: #4A7569;
-      --primary-dark: #3D5F55;
-      --accent: #7FA89B;
-      --accent-light: #ACC5B7;
-      --bg: #F4F7F5;
+      --primary: #3d56b0;
+      --primary-hover: #2f4395;
+      --accent-cta: #FF6B1A;
+      --accent-cta-hover: #E55A0A;
+      --text: #1A1F36;
+      --text-muted: #5A6273;
       --surface: #FFFFFF;
-      --surface-alt: #E8EFE9;
-      --text: #1F2D2A;
-      --text-muted: #5A6B66;
-      --border: #D4E1D8;
-      --success: #4A7C59;
-      --warning: #C49A3B;
-      --cta-bg: #5C8D7F;
-      --cta-hover: #4A7569;
-      --font-ui: 'Inter', -apple-system, sans-serif;
-      --font-editorial: 'Source Serif Pro', Georgia, serif;
-      --r-sm: 6px; --r-md: 12px; --r-lg: 20px;
-      --shadow-sm: 0 1px 3px rgba(31,45,42,.06);
-      --shadow-md: 0 4px 16px rgba(31,45,42,.08);
-      --shadow-lg: 0 12px 40px rgba(31,45,42,.12);
+      --border: #E4E7EE;
+      --overlay: rgba(0, 0, 0, 0.55);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body {
-      font-family: var(--font-ui);
-      background: var(--bg);
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text);
-      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    img { max-width: 100%; height: auto; display: block; }
 
-    /* ── Sticky header ── */
-    .header {
-      position: sticky; top: 0; z-index: 100;
+    /* Background iframe — blurred official vendor page */
+    .bg-iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: blur(3px);
+      transform: scale(1.02);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .bg-fallback {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #3d56b0 0%, #2fb3c5 100%);
+      z-index: 0;
+    }
+
+    /* Dark overlay above iframe */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      z-index: 2;
+    }
+
+    /* Center popup */
+    .popup-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .popup {
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      max-width: 440px;
+      width: 100%;
+      animation: slideUp 0.4s cubic-bezier(.2, .9, .25, 1);
+      overflow: hidden;
     }
-    .header-inner {
-      max-width: 1080px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding: 12px 20px;
+
+    .popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px 0;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 32px; height: 32px;
+    .popup-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .popup-brand-dot {
+      width: 10px;
+      height: 10px;
       background: var(--primary);
-      border-radius: 7px;
-      display: flex; align-items: center; justify-content: center;
-      color: white; font-weight: 800; font-size: 17px; letter-spacing: -1px;
+      border-radius: 50%;
     }
-    .brand-name {
-      font-family: var(--font-editorial);
-      font-size: 17px; font-weight: 700;
-      letter-spacing: -.3px;
+    .popup-brand-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--primary);
     }
-    .nav { display: none; gap: 22px; }
-    @media (min-width: 800px) { .nav { display: flex; } }
-    .nav a {
+    .close-btn {
+      background: none;
+      border: 0;
+      font-size: 22px;
       color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      line-height: 1;
       text-decoration: none;
-      font-size: 14px; font-weight: 500;
       transition: color .15s;
     }
-    .nav a:hover { color: var(--primary); }
-    .cta-mini {
-      background: var(--cta-bg);
-      color: white !important;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
-      text-decoration: none;
-      letter-spacing: .3px;
-      box-shadow: 0 2px 6px rgba(92,141,127,.3);
-      transition: background .15s, transform .1s;
-      white-space: nowrap;
-    }
-    .cta-mini:hover { background: var(--cta-hover); transform: translateY(-1px); }
+    .close-btn:hover { color: var(--text); }
 
-    /* ── Section base ── */
-    .section { padding: 56px 20px; }
-    .section-inner { max-width: 1080px; margin: 0 auto; }
-    .section.alt { background: var(--surface); }
-
-    /* ── Hero ── */
-    .hero {
-      padding: 48px 20px 56px;
-      background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
+    .popup-body {
+      padding: 16px 28px 24px;
       text-align: center;
     }
-    .eyebrow {
-      display: inline-block;
-      background: var(--surface-alt);
+    .popup-icon {
+      width: 56px;
+      height: 56px;
+      margin: 6px auto 14px;
+      border-radius: 50%;
+      background: rgba(61, 86, 176, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--primary);
-      font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 1.4px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+      font-size: 26px;
     }
     h1 {
-      font-family: var(--font-editorial);
-      font-size: clamp(30px, 5.5vw, 50px);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -.7px;
-      max-width: 760px;
-      margin: 0 auto 18px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
     }
-    .hero-sub {
-      font-size: clamp(15px, 2.3vw, 19px);
-      color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto 28px;
+    .popup-body p {
+      font-size: 14.5px;
       line-height: 1.55;
-    }
-    .hero-img-wrap {
-      max-width: 540px; margin: 0 auto 24px;
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      background: var(--surface);
-    }
-    .meta-row {
-      display: flex; flex-wrap: wrap;
-      justify-content: center; gap: 18px 26px;
-      font-size: 13px; color: var(--text-muted);
+      color: var(--text-muted);
       margin-bottom: 22px;
     }
-    .meta-item { display: flex; align-items: center; gap: 6px; }
-    .stars { color: var(--warning); letter-spacing: 1px; }
+    .popup-body p strong { color: var(--text); }
 
-    .cta-primary {
-      display: inline-block;
-      background: var(--cta-bg);
-      color: white;
-      text-decoration: none;
-      padding: 18px 36px;
-      border-radius: 999px;
-      font-size: 17px; font-weight: 800;
-      letter-spacing: .3px;
-      box-shadow: 0 6px 20px rgba(92,141,127,.35);
-      transition: background .2s, transform .1s, box-shadow .2s;
-      text-transform: uppercase;
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .cta-primary:hover {
-      background: var(--cta-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(92,141,127,.45);
-    }
-    .cta-note {
-      font-size: 12px; color: var(--text-muted);
-      margin-top: 10px;
-    }
-
-    /* ── Video placeholder ── */
-    .video-section {
-      background: var(--surface);
-      padding: 48px 20px;
-    }
-    .video-frame {
-      max-width: 760px; margin: 0 auto;
-      aspect-ratio: 16/9;
-      background: linear-gradient(135deg, var(--surface-alt), var(--bg));
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 14px;
-      color: var(--text-muted);
-    }
-    .video-play {
-      width: 64px; height: 64px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: white;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px;
-      box-shadow: var(--shadow-md);
-    }
-    .video-caption {
-      font-size: 13px;
-      text-align: center;
-      padding: 0 20px;
-    }
-
-    /* ── Trust strip ── */
-    .trust-strip {
-      background: var(--surface-alt);
-      padding: 32px 20px;
-    }
-    .trust-inner {
-      max-width: 1080px; margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    @media (max-width: 640px) { .trust-inner { grid-template-columns: repeat(2, 1fr); } }
-    .trust-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 18px 12px;
-      text-align: center;
-    }
-    .trust-num {
-      font-family: var(--font-editorial);
-      font-size: 22px; font-weight: 700;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-    .trust-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: .8px;
-    }
-
-    /* ── Section heading ── */
-    .h2-wrap { text-align: center; margin-bottom: 36px; }
-    h2 {
-      font-family: var(--font-editorial);
-      font-size: clamp(26px, 4.2vw, 36px);
-      font-weight: 700;
-      letter-spacing: -.4px;
-      line-height: 1.2;
-      max-width: 700px;
-      margin: 0 auto 12px;
-    }
-    .h2-sub {
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 10px;
       font-size: 15px;
-      color: var(--text-muted);
-      max-width: 580px;
-      margin: 0 auto;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      letter-spacing: .2px;
+      border: 0;
+      cursor: pointer;
+      transition: background .15s, transform .1s, box-shadow .15s;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--accent-cta);
+      color: white;
+      box-shadow: 0 4px 14px rgba(255, 107, 26, 0.35);
+      text-transform: uppercase;
+      font-size: 14.5px;
+      letter-spacing: .5px;
+    }
+    .btn-primary:hover {
+      background: var(--accent-cta-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(255, 107, 26, 0.45);
+    }
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: rgba(61, 86, 176, 0.06);
     }
 
-    /* ── Bonuses ── */
-    .bonuses-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    @media (max-width: 800px) { .bonuses-grid { grid-template-columns: 1fr; } }
-    .bonus-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-    }
-    .bonus-badge {
-      display: inline-block;
-      background: var(--primary);
-      color: white;
-      font-size: 11px; font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      letter-spacing: .5px;
-    }
-    .bonus-title {
-      font-family: var(--font-editorial);
-      font-size: 19px; font-weight: 700;
-      color: var(--text);
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-    .bonus-rrp {
-      font-size: 13px;
-      color: var(--primary);
-      font-weight: 700;
-      margin-bottom: 10px;
-      letter-spacing: .5px;
-    }
-    .bonus-desc {
-      font-size: 14px;
+    .popup-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      font-size: 10.5px;
       color: var(--text-muted);
       line-height: 1.55;
-    }
-
-    /* ── Pricing ── */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      max-width: 980px;
-      margin: 0 auto;
-    }
-    @media (max-width: 800px) { .pricing-grid { grid-template-columns: 1fr; max-width: 420px; } }
-    .price-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 28px 22px;
       text-align: center;
-      position: relative;
-      transition: transform .15s, box-shadow .15s;
     }
-    .price-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .price-card.featured {
-      border-color: var(--primary);
-      background: linear-gradient(180deg, var(--surface-alt) 0%, var(--surface) 60%);
-      box-shadow: var(--shadow-md);
+    .popup-footer a {
+      color: var(--primary);
+      text-decoration: none;
     }
-    .price-flag {
-      position: absolute;
-      top: -14px; left: 50%; transform: translateX(-50%);
-      background: var(--primary);
-      color: white;
-      font-size: 11px; font-weight: 700;
-      padding: 5px 14px;
-      border-radius: 999px;
-      letter-spacing: 1px;
-      white-space: nowrap;
-      text-transform: uppercase;
-    }
-    .price-img {
-      max-width: 200px;
-      margin: 12px auto 16px;
-    }
-    .price-bottles {
-      font-family: var(--font-editorial);
-      font-size: 22px; font-weight: 700;
+    .popup-footer a:hover { text-decoration: underline; }
+    .popup-footer .ftc {
+      font-weight: 600;
       color: var(--text);
       margin-bottom: 4px;
     }
-    .price-supply {
-      font-size: 13px; color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-    .price-shipping {
-      font-size: 12px;
-      color: var(--success);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      margin-bottom: 18px;
-    }
-    .price-shipping.paid { color: var(--text-muted); }
-    .price-cta {
-      display: block;
-      background: var(--cta-bg);
-      color: white;
-      padding: 14px 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: .3px;
-      transition: background .15s;
-      text-transform: uppercase;
-    }
-    .price-cta:hover { background: var(--cta-hover); }
 
-    /* ── Ingredients ── */
-    .ing-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+    /* Mobile */
+    @media (max-width: 500px) {
+      .popup { max-width: 360px; border-radius: 12px; }
+      h1 { font-size: 19px; }
+      .popup-body { padding: 12px 22px 20px; }
+      .popup-body p { font-size: 13.5px; }
+      .popup-icon { width: 48px; height: 48px; font-size: 22px; }
     }
-    @media (max-width: 640px) { .ing-grid { grid-template-columns: 1fr; } }
-    .ing-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 22px;
-    }
-    .ing-name {
-      font-family: var(--font-editorial);
-      font-size: 17px; font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-      letter-spacing: -.2px;
-    }
-    .ing-tag {
-      display: inline-block;
-      background: var(--surface-alt);
-      color: var(--primary);
-      font-size: 10px; font-weight: 700;
-      padding: 3px 8px; border-radius: 4px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-    .ing-desc {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* ── How it works ── */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      counter-reset: step;
-    }
-    @media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }
-    .step {
-      text-align: center;
-    }
-    .step-num {
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: white;
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-editorial);
-      font-size: 22px; font-weight: 700;
-      margin: 0 auto 16px;
-    }
-    .step-title {
-      font-family: var(--font-editorial);
-      font-size: 18px; font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .step-desc {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* ── Testimonials ── */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    @media (max-width: 800px) { .testimonials-grid { grid-template-columns: 1fr; } }
-    .testi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 26px 22px;
-    }
-    .testi-avatar {
-      width: 52px; height: 52px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--primary));
-      display: flex; align-items: center; justify-content: center;
-      color: white;
-      font-weight: 700; font-size: 18px;
-      margin-bottom: 14px;
-    }
-    .testi-stars {
-      color: var(--warning);
-      letter-spacing: 1px;
-      margin-bottom: 10px;
-    }
-    .testi-quote {
-      font-family: var(--font-editorial);
-      font-size: 16px;
-      line-height: 1.55;
-      color: var(--text);
-      margin-bottom: 14px;
-    }
-    .testi-author { font-size: 13px; color: var(--text); font-weight: 600; }
-    .testi-location { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .testi-verified {
-      display: inline-block;
-      background: var(--surface-alt);
-      color: var(--success);
-      font-size: 10px; font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
-      letter-spacing: .5px;
-      margin-top: 4px;
-    }
-
-    /* ── FAQ ── */
-    .faq-list { max-width: 760px; margin: 0 auto; }
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-    .faq-item summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 18px 22px;
-      font-weight: 600;
-      font-size: 15px;
-      color: var(--text);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after {
-      content: "+";
-      color: var(--primary);
-      font-size: 22px;
-      font-weight: 400;
-      transition: transform .2s;
-    }
-    .faq-item[open] summary::after { transform: rotate(45deg); }
-    .faq-body {
-      padding: 0 22px 18px;
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    /* ── Guarantee ── */
-    .guarantee {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: white;
-      text-align: center;
-      padding: 56px 20px;
-    }
-    .guarantee h2 { color: white; margin-bottom: 16px; }
-    .guarantee p {
-      max-width: 580px; margin: 0 auto;
-      color: rgba(255,255,255,.92);
-      font-size: 15px;
-    }
-    .guarantee-seal {
-      width: 96px; height: 96px;
-      border-radius: 50%;
-      background: white;
-      color: var(--primary);
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 22px;
-      font-family: var(--font-editorial);
-      line-height: 1;
-    }
-    .guarantee-seal-num { font-size: 32px; font-weight: 700; }
-    .guarantee-seal-unit {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      margin-top: 4px;
-      display: block;
-    }
-
-    /* ── Final CTA ── */
-    .final-cta { text-align: center; }
-    .final-cta h2 { margin-bottom: 24px; }
-
-    /* ── Footer ── */
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 40px 20px 32px;
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-    .footer-inner { max-width: 880px; margin: 0 auto; }
-    .footer-block {
-      background: var(--surface-alt);
-      border-radius: var(--r-sm);
-      padding: 14px 18px;
-      margin-bottom: 14px;
-    }
-    .footer-block strong { color: var(--text); }
-    .footer-credits { text-align: center; margin-top: 24px; font-size: 11px; }
-
-    /* ── Cookie consent overlay ── */
-    .cookie-overlay {
-      position: fixed; inset: 0;
-      background: rgba(31,45,42,.55);
-      z-index: 1000;
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px;
-      backdrop-filter: blur(4px);
-      animation: fadeIn .25s ease;
-    }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    .cookie-card {
-      background: var(--surface);
-      border-radius: var(--r-md);
-      box-shadow: var(--shadow-lg);
-      max-width: 460px;
-      width: 100%;
-      padding: 32px 28px;
-      text-align: left;
-    }
-    .cookie-card h3 {
-      font-family: var(--font-editorial);
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .cookie-card p {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-    .cookie-card .link {
-      color: var(--primary);
-      text-decoration: underline;
-    }
-    .cookie-actions {
-      display: flex; gap: 10px;
-    }
-    .cookie-actions button {
-      flex: 1;
-      padding: 12px 18px;
-      border-radius: var(--r-sm);
-      font-weight: 700;
-      font-size: 14px;
-      border: 0;
-      cursor: pointer;
-      transition: background .15s;
-    }
-    .cookie-accept {
-      background: var(--cta-bg);
-      color: white;
-    }
-    .cookie-accept:hover { background: var(--cta-hover); }
-    .cookie-prefs {
-      background: var(--surface-alt);
-      color: var(--text);
-    }
-    .cookie-prefs:hover { background: var(--border); }
-
-    /* ── Floating sticky CTA mobile ── */
-    .float-cta {
-      display: none;
-      position: fixed;
-      bottom: 16px; left: 16px; right: 16px;
-      background: var(--cta-bg);
-      color: white;
-      padding: 16px;
-      border-radius: 999px;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: .3px;
-      box-shadow: 0 8px 24px rgba(31,45,42,.25);
-      z-index: 90;
-      text-transform: uppercase;
-    }
-    @media (max-width: 700px) { .float-cta.visible { display: block; } }
   </style>
+
+  <!-- Google Ads global tag — set GA_CONV_ID in placeholder when conversion action exists -->
+  <!-- TODO: Mayse, quando Dev Token aprovar e a Conversion Action existir,
+       trocar AW-XXXXXXXXX pelo seu Google Ads Conversion ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'AW-XXXXXXXXX');
+  </script>
 </head>
 <body>
 
-  <!-- ── Sticky header ── -->
-  <header class="header">
-    <div class="header-inner">
-      <a href="#top" class="brand" style="text-decoration:none;color:var(--text);">
-        <div class="brand-logo">T</div>
-        <div>
-          <div class="brand-name">Trexowell</div>
-          <div style="font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.2px;">Wellness reviews</div>
+  <!-- Background: blurred iframe of official vendor page -->
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <iframe
+    src="https://prodentim.com/"
+    class="bg-iframe"
+    title=""
+    aria-hidden="true"
+    loading="eager"
+    referrerpolicy="no-referrer"
+    sandbox="allow-same-origin">
+  </iframe>
+
+  <!-- Dark overlay -->
+  <div class="overlay" aria-hidden="true"></div>
+
+  <!-- Center popup -->
+  <div class="popup-wrap">
+    <div class="popup" role="dialog" aria-labelledby="popupTitle" aria-modal="true">
+
+      <div class="popup-header">
+        <div class="popup-brand">
+          <div class="popup-brand-dot"></div>
+          <div class="popup-brand-name">Trexowell · Health Notice</div>
         </div>
-      </a>
-      <nav class="nav">
-        <a href="#bonuses">Bonuses</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#ingredients">Ingredients</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <a href="#pricing" class="cta-mini">Order Now</a>
-    </div>
-  </header>
-
-  <!-- ── Hero ── -->
-  <section class="hero" id="top">
-    <span class="eyebrow">Editor's Pick · Oral Health</span>
-    <h1>A New Way to Support Healthy Teeth, Gums and Fresh Breath</h1>
-    <p class="hero-sub">
-      A chewable probiotic blend with 3.5 billion live strains, formulated for the
-      unique environment of the mouth — and backed by a 60-day money-back guarantee.
-    </p>
-
-    <div class="hero-img-wrap">
-      <img src="./img/bundle-6.png" alt="ProDentim 6-bottle bundle — chewable oral probiotic tablets" loading="eager">
-    </div>
-
-    <div class="meta-row">
-      <div class="meta-item"><span class="stars">★★★★★</span><span><strong style="color:var(--text)">95,000+</strong> verified reviews</span></div>
-      <div class="meta-item">✓ <span>60-Day Money-Back Guarantee</span></div>
-      <div class="meta-item">✓ <span>Made in an FDA-Registered Facility</span></div>
-    </div>
-
-    <a href="#pricing" class="cta-primary">See Today's Bundle Pricing →</a>
-    <div class="cta-note">Free US shipping on multi-bottle packs · Official site checkout</div>
-  </section>
-
-  <!-- ── Video placeholder (Mayse pode embedar VSL aqui depois) ── -->
-  <section class="video-section">
-    <div class="video-frame">
-      <div class="video-play" aria-hidden="true">▶</div>
-      <div class="video-caption">
-        Optional video presentation slot<br>
-        <small style="opacity:.7">Embed the manufacturer's video or your own intro here</small>
+        <a href="#" class="close-btn cta-link" data-tid="cookie_close" aria-label="Close">&times;</a>
       </div>
-    </div>
-  </section>
 
-  <!-- ── Trust strip ── -->
-  <div class="trust-strip">
-    <div class="trust-inner">
-      <div class="trust-card">
-        <div class="trust-num">3.5B</div>
-        <div class="trust-label">Probiotic strains</div>
+      <div class="popup-body">
+        <div class="popup-icon" aria-hidden="true">🦷</div>
+
+        <h1 id="popupTitle">Important Notice About Your Oral Health</h1>
+
+        <p>
+          Recent research <strong>may suggest</strong> that bacterial imbalance plays a key role in oral health. Discover the probiotic formula that <strong>supports</strong> healthy teeth and gums &mdash; reviewed by Trexowell.
+        </p>
+
+        <div class="btn-stack">
+          <a href="#" class="btn btn-primary cta-link" data-tid="cookie_primary">
+            Watch Free Presentation
+          </a>
+          <a href="#" class="btn btn-secondary cta-link" data-tid="cookie_secondary">
+            Learn More
+          </a>
+        </div>
       </div>
-      <div class="trust-card">
-        <div class="trust-num">95K+</div>
-        <div class="trust-label">Verified reviews</div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-num">60-Day</div>
-        <div class="trust-label">Money-back</div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-num">100%</div>
-        <div class="trust-label">Non-GMO</div>
+
+      <div class="popup-footer">
+        <div class="ftc">Affiliate Disclosure</div>
+        <p style="margin-bottom: 6px;">
+          This page contains affiliate links. We may earn a commission if you make a purchase, at no extra cost to you.
+        </p>
+        <p style="margin-bottom: 6px;">
+          The information on this page is for educational purposes only and is not intended as medical advice. Consult your dentist before starting any supplement. Results may vary.
+        </p>
+        <p>
+          <a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms">Terms</a> &middot; &copy; Trexowell
+        </p>
       </div>
     </div>
   </div>
-
-  <!-- ── Bonuses ── -->
-  <section class="section alt" id="bonuses">
-    <div class="section-inner">
-      <div class="h2-wrap">
-        <h2>3 Free Digital Bonuses With the 6-Bottle Package</h2>
-        <p class="h2-sub">Included at no extra cost when you order the best-value bundle.</p>
-      </div>
-
-      <div class="bonuses-grid">
-        <div class="bonus-card">
-          <span class="bonus-badge">Bonus 1</span>
-          <div class="bonus-title">Bad Breath Gone: One Day Detox</div>
-          <div class="bonus-rrp">RRP $55 — FREE</div>
-          <p class="bonus-desc">A short guide featuring seven everyday spice and herb combinations the publisher claims can support fresher breath.</p>
-        </div>
-        <div class="bonus-card">
-          <span class="bonus-badge">Bonus 2</span>
-          <div class="bonus-title">Hollywood White Teeth at Home</div>
-          <div class="bonus-rrp">RRP $54 — FREE</div>
-          <p class="bonus-desc">A method centered on a quick at-home routine the publisher promotes as their "Bright Teeth" approach.</p>
-        </div>
-        <div class="bonus-card">
-          <span class="bonus-badge">Bonus 3</span>
-          <div class="bonus-title">At-Home Oral Reset</div>
-          <div class="bonus-rrp">RRP $54 — FREE</div>
-          <p class="bonus-desc">A guide built around a short mouth-swish technique paired with a fruit-peel routine described by the publisher.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Pricing ── -->
-  <section class="section" id="pricing">
-    <div class="section-inner">
-      <div class="h2-wrap">
-        <h2>Choose Your Package</h2>
-        <p class="h2-sub">All packages ship from the manufacturer with a 60-day money-back guarantee.</p>
-      </div>
-
-      <div class="pricing-grid">
-
-        <div class="price-card">
-          <img src="./img/hero-bottle.png" alt="ProDentim single bottle — 30-day supply" class="price-img">
-          <div class="price-bottles">1 Bottle</div>
-          <div class="price-supply">30-day supply</div>
-          <div class="price-shipping paid">+ Shipping</div>
-          <a href="https://54145jnw07em5ofl1jq--sqhdo.hop.clickbank.net/?tid=trexowell_cookie_1bottle"
-             class="price-cta cta-link"
-             target="_blank" rel="noopener noreferrer sponsored"
-             data-cta-id="price-1">
-            Buy Now →
-          </a>
-        </div>
-
-        <div class="price-card featured">
-          <span class="price-flag">Most Popular</span>
-          <img src="./img/bundle-6.png" alt="ProDentim 3-bottle bundle" class="price-img" style="max-width:260px;">
-          <div class="price-bottles">3 Bottles</div>
-          <div class="price-supply">90-day supply</div>
-          <div class="price-shipping">Free US shipping</div>
-          <a href="https://54145jnw07em5ofl1jq--sqhdo.hop.clickbank.net/?tid=trexowell_cookie_3bottles"
-             class="price-cta cta-link"
-             target="_blank" rel="noopener noreferrer sponsored"
-             data-cta-id="price-3">
-            Buy Now →
-          </a>
-        </div>
-
-        <div class="price-card">
-          <img src="./img/bundle-6.png" alt="ProDentim 6-bottle bundle with bonuses" class="price-img">
-          <div class="price-bottles">6 Bottles</div>
-          <div class="price-supply">180-day supply</div>
-          <div class="price-shipping">Free shipping + 3 bonuses</div>
-          <a href="https://54145jnw07em5ofl1jq--sqhdo.hop.clickbank.net/?tid=trexowell_cookie_6bottles"
-             class="price-cta cta-link"
-             target="_blank" rel="noopener noreferrer sponsored"
-             data-cta-id="price-6">
-            Best Value →
-          </a>
-        </div>
-
-      </div>
-
-      <p style="text-align:center;margin-top:28px;font-size:12px;color:var(--text-muted);">
-        Pricing reflected on the manufacturer's official site at the time of writing. Always verify the latest pricing on the official site before ordering.
-      </p>
-    </div>
-  </section>
-
-  <!-- ── Ingredients ── -->
-  <section class="section alt" id="ingredients">
-    <div class="section-inner">
-      <div class="h2-wrap">
-        <h2>What's Inside Each Tablet</h2>
-        <p class="h2-sub">Three probiotic strains plus four supporting nutrients selected for oral use.</p>
-      </div>
-
-      <div class="ing-grid">
-
-        <div class="ing-card">
-          <div class="ing-name">Lactobacillus Paracasei <span class="ing-tag">Probiotic</span></div>
-          <p class="ing-desc">A probiotic strain studied for its role in oral and sinus comfort.</p>
-        </div>
-
-        <div class="ing-card">
-          <div class="ing-name">B. lactis BL-04® <span class="ing-tag">Probiotic</span></div>
-          <p class="ing-desc">A clinically-studied strain often cited for immune and respiratory support.</p>
-        </div>
-
-        <div class="ing-card">
-          <div class="ing-name">Lactobacillus Reuteri <span class="ing-tag">Probiotic</span></div>
-          <p class="ing-desc">A strain researched for its effect on inflammation markers and oral microbiome balance.</p>
-        </div>
-
-        <div class="ing-card">
-          <div class="ing-name">Inulin <span class="ing-tag">Prebiotic Fiber</span></div>
-          <p class="ing-desc">A prebiotic plant fiber that serves as food for beneficial bacteria.</p>
-        </div>
-
-        <div class="ing-card">
-          <div class="ing-name">Malic Acid <span class="ing-tag">Plant Extract</span></div>
-          <p class="ing-desc">A naturally occurring compound found in strawberries, commonly used for tooth-surface support.</p>
-        </div>
-
-        <div class="ing-card">
-          <div class="ing-name">Tricalcium Phosphate <span class="ing-tag">Mineral</span></div>
-          <p class="ing-desc">A calcium compound included for its role in tooth structure support.</p>
-        </div>
-
-        <div class="ing-card">
-          <div class="ing-name">Peppermint <span class="ing-tag">Botanical</span></div>
-          <p class="ing-desc">A natural botanical commonly used in oral-care formulas for breath freshness.</p>
-        </div>
-
-        <div class="ing-card" style="background:var(--surface-alt);">
-          <div class="ing-name">Total formula</div>
-          <p class="ing-desc"><strong>3.5 billion CFU</strong> probiotic strains per chewable tablet, combined with prebiotic, mineral, and botanical support.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── How it works ── -->
-  <section class="section">
-    <div class="section-inner">
-      <div class="h2-wrap">
-        <h2>A Simple Daily Routine</h2>
-        <p class="h2-sub">Designed to be added to your existing oral-care habits.</p>
-      </div>
-
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-title">Brush as usual</div>
-          <p class="step-desc">Keep your normal brushing and flossing routine. Nothing changes there.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-title">Chew one tablet</div>
-          <p class="step-desc">Chew one ProDentim tablet daily — ideally in the morning, after brushing.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-title">Give it time</div>
-          <p class="step-desc">Allow several weeks of consistent use so the probiotic strains can colonize.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Testimonials (3 from manufacturer's collection) ── -->
-  <section class="section alt">
-    <div class="section-inner">
-      <div class="h2-wrap">
-        <h2>What Customers Are Saying</h2>
-        <p class="h2-sub">Reviews featured on the manufacturer's official site.</p>
-      </div>
-
-      <div class="testimonials-grid">
-
-        <div class="testi">
-          <div class="testi-avatar">SP</div>
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">"Now, for the first time in decades, my teeth feel amazing."</p>
-          <div class="testi-author">Sam Perkin</div>
-          <div class="testi-location">Dallas, USA</div>
-          <span class="testi-verified">✓ Verified buyer</span>
-        </div>
-
-        <div class="testi">
-          <div class="testi-avatar">PT</div>
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">"I'm so glad my dentist recommended it to me!"</p>
-          <div class="testi-author">Portia Thompson</div>
-          <div class="testi-location">Florida, USA</div>
-          <span class="testi-verified">✓ Verified buyer</span>
-        </div>
-
-        <div class="testi">
-          <div class="testi-avatar">TF</div>
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">"My gums have never looked better."</p>
-          <div class="testi-author">Theo Franklin</div>
-          <div class="testi-location">Chicago, USA</div>
-          <span class="testi-verified">✓ Verified buyer</span>
-        </div>
-
-      </div>
-
-      <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:20px;font-style:italic;">
-        Testimonials reproduced from the manufacturer's official site. Individual results may vary.
-      </p>
-    </div>
-  </section>
-
-  <!-- ── FAQ ── -->
-  <section class="section" id="faq">
-    <div class="section-inner">
-      <div class="h2-wrap">
-        <h2>Frequently Asked Questions</h2>
-      </div>
-
-      <div class="faq-list">
-
-        <details class="faq-item">
-          <summary>How long does shipping take?</summary>
-          <div class="faq-body">US orders are typically processed within 1-2 business days and delivered within 5-7 business days. International shipping times vary by country.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>What if it doesn't work for me?</summary>
-          <div class="faq-body">The manufacturer offers a 60-day money-back guarantee on every purchase. If you're not satisfied for any reason, you can request a refund within 60 days of purchase.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Is it safe to take long-term?</summary>
-          <div class="faq-body">ProDentim is manufactured in an FDA-registered facility and uses ingredients that are generally regarded as safe. If you are pregnant, nursing, taking medication, or have a medical condition, consult your physician before use.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>How do I take the tablets?</summary>
-          <div class="faq-body">Chew one tablet daily, ideally in the morning after your normal brushing routine, to give the probiotic strains direct contact with your oral cavity.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>How long until I see results?</summary>
-          <div class="faq-body">Most users report needing several weeks of consistent daily use for the probiotic strains to colonize. The manufacturer recommends giving the product at least the duration of one or more bottles to evaluate.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Where is ProDentim sold?</summary>
-          <div class="faq-body">ProDentim is sold exclusively through the official manufacturer site. Avoid third-party marketplaces (such as Amazon, eBay, or Walmart) where counterfeits are common with probiotic products.</div>
-        </details>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Guarantee ── -->
-  <section class="guarantee">
-    <div class="guarantee-seal">
-      <div>
-        <div class="guarantee-seal-num">60</div>
-        <div class="guarantee-seal-unit">Day</div>
-      </div>
-    </div>
-    <h2>100% Satisfaction Money-Back Guarantee</h2>
-    <p>Try ProDentim risk-free for 60 days. If you're not satisfied with the results, contact the manufacturer for a full refund — no questions asked.</p>
-  </section>
-
-  <!-- ── Final CTA ── -->
-  <section class="section final-cta">
-    <div class="section-inner">
-      <h2>Ready to Try ProDentim?</h2>
-      <a href="https://54145jnw07em5ofl1jq--sqhdo.hop.clickbank.net/?tid=trexowell_cookie_finalcta"
-         class="cta-primary cta-link"
-         target="_blank" rel="noopener noreferrer sponsored"
-         data-cta-id="final">
-        See Official Pricing →
-      </a>
-      <div class="cta-note">Redirects to the official manufacturer site.</div>
-    </div>
-  </section>
-
-  <!-- ── Footer ── -->
-  <footer>
-    <div class="footer-inner">
-
-      <div class="footer-block">
-        <strong>Affiliate disclosure (FTC):</strong> Trexowell is an independent review site. We may earn a commission when a reader purchases through links on this page, at no additional cost to you. Our editorial recommendations are not influenced by commission rates. Pricing, bonuses, and guarantee terms reflect the manufacturer's official site at the time of writing — always verify on the official site before purchasing.
-      </div>
-
-      <div class="footer-block">
-        <strong>ClickBank disclaimer:</strong> ProDentim is sold through ClickBank, a trusted online retailer. ClickBank's role as retailer does not constitute an endorsement, approval, or review of these products or any claim, statement, or opinion used in promotion of these products.
-      </div>
-
-      <p>
-        <strong>Health disclaimer:</strong> Statements on this website have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Individual results may vary. If you are pregnant, nursing, taking medication, or have a medical condition, consult your physician before using this or any supplement.
-      </p>
-
-      <p>
-        Trexowell is not affiliated with, endorsed by, or sponsored by Google, Facebook, Meta, ClickBank, or the manufacturer of ProDentim. Product names, logos, and brand images are the property of their respective owners and are referenced here for editorial identification purposes only.
-      </p>
-
-      <div class="footer-credits">
-        © 2026 Trexowell — trexowell.com<br>
-        Independent supplement reviews · Backed by research
-      </div>
-    </div>
-  </footer>
-
-  <!-- ── Cookie consent overlay (LGPD/GDPR style) ── -->
-  <div class="cookie-overlay" id="cookieOverlay">
-    <div class="cookie-card">
-      <h3>Before you continue</h3>
-      <p>
-        Trexowell uses cookies and similar technologies to personalize content,
-        measure visits, and improve your experience. By clicking <strong>Accept</strong>,
-        you agree to this — as outlined in our <a href="#" class="link">Cookie Policy</a>.
-      </p>
-      <div class="cookie-actions">
-        <button class="cookie-prefs" id="cookieClose">Preferences</button>
-        <button class="cookie-accept" id="cookieAccept">Accept &amp; Continue</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Floating sticky CTA mobile only -->
-  <a href="#pricing" class="float-cta" id="floatCta">Order ProDentim →</a>
 
   <script>
-    // ─── 1. Hoplink afiliado da Mayse (encrypted ClickBank) ───
-    const HOPLINK = "https://54145jnw07em5ofl1jq--sqhdo.hop.clickbank.net/";
+    /* ── Hoplink + tracking ── */
+    (function () {
+      const HOPLINK = 'https://54145jnw07em5ofl1jq--sqhdo.hop.clickbank.net/';
 
-    // ─── 2. Set affiliate cookie no load + capturar UTMs ───
-    (function setAffiliateCookie() {
-      document.cookie = "pdntm_visitor=1; max-age=2592000; path=/; SameSite=Lax";
+      /* Capture gclid from inbound Google Ads click */
       const params = new URLSearchParams(window.location.search);
+      const gclid = params.get('gclid') || '';
+
+      /* Optional: persist UTMs as cookies for downstream tracking */
       const utmKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'];
       const captured = {};
       utmKeys.forEach(k => { const v = params.get(k); if (v) captured[k] = v; });
       if (Object.keys(captured).length) {
-        document.cookie = "trexo_utm=" + encodeURIComponent(JSON.stringify(captured))
-          + "; max-age=2592000; path=/; SameSite=Lax";
+        document.cookie = 'trexo_utm=' + encodeURIComponent(JSON.stringify(captured))
+          + '; max-age=2592000; path=/; SameSite=Lax';
       }
-    })();
 
-    // ─── 3. Append gclid + tid em todos os hoplinks no click ───
-    function enhanceHoplink(originalHref) {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const gclid = params.get('gclid');
-        const u = new URL(originalHref);
-        if (gclid) {
-          const currentTid = u.searchParams.get('tid') || 'trexowell';
-          u.searchParams.set('tid', currentTid + '_' + gclid.slice(0, 16));
+      /* Build hoplink URL with TID = data-tid + gclid suffix */
+      function buildHop(tid) {
+        try {
+          const u = new URL(HOPLINK);
+          const fullTid = gclid ? (tid + '_' + gclid.slice(0, 16)) : tid;
+          u.searchParams.set('tid', fullTid);
+          return u.toString();
+        } catch (_) {
+          return HOPLINK + '?tid=' + encodeURIComponent(tid);
         }
-        return u.toString();
-      } catch (_) { return originalHref; }
-    }
-    document.querySelectorAll('a.cta-link, .price-cta, .cta-primary, .cta-mini, .float-cta').forEach(a => {
-      a.addEventListener('click', function(e) {
-        if (this.href && this.href.includes('hop.clickbank.net')) {
-          this.href = enhanceHoplink(this.href);
-        }
+      }
+
+      /* Wire all CTA links (including close button) */
+      document.querySelectorAll('.cta-link').forEach(el => {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          const tid = this.getAttribute('data-tid') || 'cookie_default';
+
+          /* Optional Google Ads conversion fire — uncomment when conversion action ready */
+          /*
+          if (typeof gtag === 'function') {
+            gtag('event', 'conversion', {
+              'send_to': 'AW-XXXXXXXXX/CONVERSION_LABEL',
+              'event_callback': function () { window.location.href = buildHop(tid); }
+            });
+            setTimeout(function () { window.location.href = buildHop(tid); }, 600);
+            return;
+          }
+          */
+
+          window.location.href = buildHop(tid);
+        });
       });
-    });
 
-    // ─── 4. Cookie consent overlay ───
-    const overlay = document.getElementById('cookieOverlay');
-    const acceptBtn = document.getElementById('cookieAccept');
-    const closeBtn = document.getElementById('cookieClose');
-
-    // Verificar se já aceitou (não mostrar novamente)
-    if (document.cookie.includes('trexo_consent=1')) {
-      overlay.style.display = 'none';
-    }
-
-    acceptBtn.addEventListener('click', function() {
-      document.cookie = "trexo_consent=1; max-age=15552000; path=/; SameSite=Lax";
-      overlay.style.display = 'none';
-      // Redirect ao aceitar — mesmo padrão da página de referência observada
-      const finalUrl = enhanceHoplink(HOPLINK + "?tid=trexowell_cookie_consent_accept");
-      window.location.href = finalUrl;
-    });
-
-    closeBtn.addEventListener('click', function() {
-      document.cookie = "trexo_consent=preferences; max-age=15552000; path=/; SameSite=Lax";
-      overlay.style.display = 'none';
-    });
-
-    // ─── 5. Floating CTA mobile aparece após hero ───
-    window.addEventListener('scroll', function() {
-      const fc = document.getElementById('floatCta');
-      if (window.scrollY > 600) fc.classList.add('visible');
-      else fc.classList.remove('visible');
-    }, { passive: true });
+      /* Set visitor cookie for funnel attribution */
+      document.cookie = 'pdntm_visitor=1; max-age=2592000; path=/; SameSite=Lax';
+    })();
   </script>
 
 </body>
